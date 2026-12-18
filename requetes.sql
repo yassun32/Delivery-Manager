@@ -134,3 +134,61 @@ SELECT *
 FROM deliveries
 ORDER BY id DESC
 LIMIT 10;
+
+
+
+-- User Story 1 : Montant total des livraisons
+SELECT SUM(amount) AS montant_total
+FROM deliveries;
+
+
+-- User Story 2 : Montant total des livraisons effectuees
+SELECT SUM(amount) AS montant_total_effectue
+FROM deliveries
+WHERE status = 'delivered';
+
+
+-- User Story 3 : Montant total des livraisons en attente
+SELECT SUM(amount) AS montant_total_en_attente
+FROM deliveries
+WHERE status = 'pending';
+
+
+-- User Story 4 : Nombre total de livraisons
+SELECT COUNT(*) AS nombre_total_livraisons
+FROM deliveries;
+
+
+-- User Story 5 : Montant moyen des livraisons
+SELECT ROUND(AVG(amount), 2) AS montant_moyen
+FROM deliveries;
+
+
+-- User Story 6 : Livraison au montant le plus eleve
+SELECT *
+FROM deliveries
+ORDER BY amount DESC
+LIMIT 1;
+
+
+-- User Story 7 : Livraison au montant le moins eleve
+SELECT *
+FROM deliveries
+ORDER BY amount ASC
+LIMIT 1;
+
+
+-- User Story 8 : Montant total des livraisons effectuees en decembre 2026
+SELECT SUM(amount) AS montant_total_mensuel
+FROM deliveries
+WHERE status = 'delivered'
+AND MONTH(delivery_date) = 12
+AND YEAR(delivery_date) = 2026;
+
+
+-- User Story 9 : Nombre de livraisons effectuees en decembre 2026
+SELECT COUNT(*) AS nombre_livraisons_mensuel
+FROM deliveries
+WHERE status = 'delivered'
+AND MONTH(delivery_date) = 12
+AND YEAR(delivery_date) = 2026;
